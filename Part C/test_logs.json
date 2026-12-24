@@ -1,0 +1,549 @@
+[
+  {
+    "title": "Q1 — Math Question (calculator)",
+    "question": "What is 18% GST on 2,450 rupees, and what is the total amount including GST?",
+    "mode": "two_agent",
+    "model": "gemini-3.5-flash-lite",
+    "answer": "Based on your request, here is the breakdown of the 18% GST on 2,450 rupees:\n\n* **GST Amount (18% of 2,450):** **441 rupees**\n* **Total Amount (including GST):** **2,891 rupees**",
+    "steps": [
+      {
+        "step": 1,
+        "agent": "Researcher",
+        "event_type": "llm_response",
+        "tool": "plan_tools(calculator, calculator)",
+        "arguments": {
+          "tool_calls": [
+            "calculator",
+            "calculator"
+          ]
+        },
+        "result_preview": "Requested tool(s): calculator, calculator",
+        "status": "ok",
+        "duration_ms": 1226.44,
+        "tokens_in": 1034,
+        "tokens_out": 52
+      },
+      {
+        "step": 2,
+        "agent": "Researcher",
+        "event_type": "tool_call",
+        "tool": "calculator",
+        "arguments": {
+          "expression": "2450 * 0.18"
+        },
+        "result_preview": "{\"expression\": \"2450 * 0.18\", \"normalized_expression\": \"2450 * 0.18\", \"result\": 441, \"formatted\": \"441\"}",
+        "status": "ok",
+        "duration_ms": 0.32,
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      {
+        "step": 3,
+        "agent": "Researcher",
+        "event_type": "tool_call",
+        "tool": "calculator",
+        "arguments": {
+          "expression": "2450 * (1 + 18/100)"
+        },
+        "result_preview": "{\"expression\": \"2450 * (1 + 18/100)\", \"normalized_expression\": \"2450 * (1 + 18/100)\", \"result\": 2891, \"formatted\": \"2,891\"}",
+        "status": "ok",
+        "duration_ms": 0.05,
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      {
+        "step": 4,
+        "agent": "Researcher",
+        "event_type": "llm_response",
+        "tool": "research_brief",
+        "arguments": {},
+        "result_preview": "**RESEARCH BRIEF** 1. **Key Verified Facts:** - Base amount: 2,450 rupees - GST rate: 18% 2. **Exact Calculator Outputs:** - GST amount (18% of 2,450): `2450 * 0.18` = **441 rupees** - Total amount including GST: `2450 * (1 + 18/100)` = **2,891 rupees** 3. ...",
+        "status": "ok",
+        "duration_ms": 1049.66,
+        "tokens_in": 1203,
+        "tokens_out": 135
+      },
+      {
+        "step": 5,
+        "agent": "Researcher -> Writer",
+        "event_type": "handoff",
+        "tool": "handoff_to_writer",
+        "arguments": {
+          "tools_used": [
+            "calculator"
+          ],
+          "brief_chars": 353
+        },
+        "result_preview": "**RESEARCH BRIEF** 1. **Key Verified Facts:** - Base amount: 2,450 rupees - GST rate: 18% 2. **Exact Calculator Outputs:** - GST amount (18% of 2,450): `2450 * 0.18` = **441 rupees** - Total amount including GST: `2450 * (1 + 18/100)` = **2,891 rupees** 3. ...",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      {
+        "step": 6,
+        "agent": "Writer",
+        "event_type": "llm_response",
+        "tool": "compose_final_answer",
+        "arguments": {
+          "grounded_in_tools": [
+            "calculator"
+          ]
+        },
+        "result_preview": "Based on your request, here is the breakdown of the 18% GST on 2,450 rupees: * **GST Amount (18% of 2,450):** **441 rupees** * **Total Amount (including GST):** **2,891 rupees**",
+        "status": "ok",
+        "duration_ms": 985.85,
+        "tokens_in": 334,
+        "tokens_out": 67
+      }
+    ],
+    "total_steps": 5,
+    "total_input_tokens": 2571,
+    "total_output_tokens": 254,
+    "total_tokens": 2825,
+    "estimated_cost_usd": 0.000359,
+    "total_duration_ms": 3815.09,
+    "stopped_reason": null,
+    "timestamp": "2026-12-24T15:28:36"
+  },
+  {
+    "title": "Q2 — Current Events Question (web_search)",
+    "question": "What are the latest major AI model or developer platform announcements right now?",
+    "mode": "two_agent",
+    "model": "gemini-3.5-flash-lite",
+    "answer": "Here are the latest major AI model and developer platform announcements:\n\n* **Anthropic (Dec 21, 2026):** Released **Claude Opus 5.6** and **Claude Sonnet 5.6**. Pricing is maintained at previous generation tiers ($4 / $20 and $2 / $10 per million tokens, respectively).\n* **OpenAI (Dec 21, 2026):** Introduced **GPT-Ada**, an invitation-only preview model available to select partners via the new Voyager program. Other recent December ecosystem updates include GPT-6.2 Cyber and GPT-6.3 Astra.\n* **Google (Dec 18, 2026):** Released **Gemini Helium**, which succeeds earlier Gemini 4 generation models (such as Gemini 4 Neon, Argon, and Hydrogen).\n* **Meta & Mistral (Mid-December 2026):** Released **Muse Glimmer 1.5** (Meta, Dec 18) and **Mistral 5 Flash** (Mistral, Dec 17).\n* **Hardware & Infrastructure Context:** NVIDIA's Rubin platform is driving industry discussions regarding a significant cut in inference token costs, alongside custom chip announcements from major hyperscalers.\n\n*Note: Specific benchmark scores and public developer documentation for invitation-only models like GPT-Ada remain limited due to their restriction\n to partner preview programs.*",
+    "steps": [
+      {
+        "step": 1,
+        "agent": "Researcher",
+        "event_type": "llm_response",
+        "tool": "plan_tools(web_search)",
+        "arguments": {
+          "tool_calls": [
+            "web_search"
+          ]
+        },
+        "result_preview": "Requested tool(s): web_search",
+        "status": "ok",
+        "duration_ms": 921.97,
+        "tokens_in": 1023,
+        "tokens_out": 28
+      },
+      {
+        "step": 2,
+        "agent": "Researcher",
+        "event_type": "tool_call",
+        "tool": "web_search",
+        "arguments": {
+          "query": "latest major AI model developer platform announcements December 2026",
+          "max_results": 4,
+          "search_depth": "basic"
+        },
+        "result_preview": "{\"query\": \"latest major AI model developer platform announcements December 2026\", \"provider\": \"tavily\", \"answer_summary\": \"In December 2026, Anthropic released Claude Opus 5.6 and Sonnet 5.6 at the same prices as the 5.5 models ($4 / $20 and $2 / $10 per mi...",
+        "status": "ok",
+        "duration_ms": 2189.01,
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      {
+        "step": 3,
+        "agent": "Researcher",
+        "event_type": "llm_response",
+        "tool": "plan_tools(web_search)",
+        "arguments": {
+          "tool_calls": [
+            "web_search"
+          ]
+        },
+        "result_preview": "Requested tool(s): web_search",
+        "status": "ok",
+        "duration_ms": 1687.05,
+        "tokens_in": 1965,
+        "tokens_out": 29
+      },
+      {
+        "step": 4,
+        "agent": "Researcher",
+        "event_type": "tool_call",
+        "tool": "web_search",
+        "arguments": {
+          "query": "AI model releases December 2026 Anthropic OpenAI Google Gemini",
+          "max_results": 4,
+          "search_depth": "basic"
+        },
+        "result_preview": "{\"query\": \"AI model releases December 2026 Anthropic OpenAI Google Gemini\", \"provider\": \"tavily\", \"answer_summary\": \"The sources indicate that as of December 21, 2026, Anthropic released \\\"Claude Sonnet 5.6,\\\" and \\\"Claude Opus 5.6,\\\" while OpenAI launched ...",
+        "status": "ok",
+        "duration_ms": 1917.79,
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      {
+        "step": 5,
+        "agent": "Researcher",
+        "event_type": "llm_response",
+        "tool": "research_brief",
+        "arguments": {},
+        "result_preview": "**RESEARCH BRIEF** 1. **Key Verified Facts (Source: Web Search / AI Release Trackers, December 2026):** - **Anthropic (Dec 21, 2026):** Released **Claude Opus 5.6** and **Claude Sonnet 5.6**. Pricing maintained at previous generation tiers ($4 / $20 and $2 ...",
+        "status": "ok",
+        "duration_ms": 1923.48,
+        "tokens_in": 2926,
+        "tokens_out": 356
+      },
+      {
+        "step": 6,
+        "agent": "Researcher -> Writer",
+        "event_type": "handoff",
+        "tool": "handoff_to_writer",
+        "arguments": {
+          "tools_used": [
+            "web_search"
+          ],
+          "brief_chars": 1374
+        },
+        "result_preview": "**RESEARCH BRIEF** 1. **Key Verified Facts (Source: Web Search / AI Release Trackers, December 2026):** - **Anthropic (Dec 21, 2026):** Released **Claude Opus 5.6** and **Claude Sonnet 5.6**. Pricing maintained at previous generation tiers ($4 / $20 and $2 ...",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      {
+        "step": 7,
+        "agent": "Writer",
+        "event_type": "llm_response",
+        "tool": "compose_final_answer",
+        "arguments": {
+          "grounded_in_tools": [
+            "web_search"
+          ]
+        },
+        "result_preview": "Here are the latest major AI model and developer platform announcements: * **Anthropic (Dec 21, 2026):** Released **Claude Opus 5.6** and **Claude Sonnet 5.6**. Pricing is maintained at previous generation tiers ($4 / $20 and $2 / $10 per million tokens, re...",
+        "status": "ok",
+        "duration_ms": 2935.92,
+        "tokens_in": 546,
+        "tokens_out": 300
+      }
+    ],
+    "total_steps": 6,
+    "total_input_tokens": 6460,
+    "total_output_tokens": 713,
+    "total_tokens": 7173,
+    "estimated_cost_usd": 0.000931,
+    "total_duration_ms": 11589.72,
+    "stopped_reason": null,
+    "timestamp": "2026-12-24T15:28:50"
+  },
+  {
+    "title": "Q3 — Week 2 Documents Question (search_documents)",
+    "question": "According to our policy documents, how many annual leave days and sick leave days do employees receive, and what is the carry-forward limit?",
+    "mode": "two_agent",
+    "model": "gemini-3.5-flash-lite",
+    "answer": "According to the Northstar Services Employee Leave & Attendance Policy (`Employee Leave.pdf`, Version 1.0, effective January 1, 2026), employees receive the following leave allowances and carry-forward limits:\n\n* **Annual Leave:** **18 working days** per calendar year (credited monthly at 1.5 days). \n  * *Carry-Forward Limit:* A maximum of **5 unused days** may be carried forward, which expire on March 31 of the following year.\n* **Sick Leave:** **10 working days** per calendar year.\n  * *Carry-Forward Limit:* Sick leave **cannot be carried forward** (0 days).",
+    "steps": [
+      {
+        "step": 1,
+        "agent": "Researcher",
+        "event_type": "llm_response",
+        "tool": "plan_tools(search_documents)",
+        "arguments": {
+          "tool_calls": [
+            "search_documents"
+          ]
+        },
+        "result_preview": "Requested tool(s): search_documents",
+        "status": "ok",
+        "duration_ms": 1835.57,
+        "tokens_in": 1037,
+        "tokens_out": 36
+      },
+      {
+        "step": 2,
+        "agent": "Researcher",
+        "event_type": "tool_call",
+        "tool": "search_documents",
+        "arguments": {
+          "query": "annual leave sick leave days carry-forward limit",
+          "top_k": 4,
+          "source_filter": "Employee Leave.pdf"
+        },
+        "result_preview": "{\"query\": \"annual leave sick leave days carry-forward limit\", \"source_filter\": \"Employee Leave.pdf\", \"total_chunks_indexed\": 10, \"passage_count\": 4, \"passages\": [{\"source\": \"Employee Leave.pdf\", \"page\": 1, \"chunk\": 0, \"similarity\": 0.626, \"text\": \"Employee ...",
+        "status": "ok",
+        "duration_ms": 7869.09,
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      {
+        "step": 3,
+        "agent": "Researcher",
+        "event_type": "llm_response",
+        "tool": "research_brief",
+        "arguments": {},
+        "result_preview": "## RESEARCH BRIEF 1. **Key Verified Facts**: - **Source Document**: `Employee Leave.pdf` (Northstar Services Employee Leave & Attendance Policy, Version 1.0, Effective January 1, 2026). - **Annual Leave**: Employees receive **18 working days** of paid annua...",
+        "status": "ok",
+        "duration_ms": 1542.91,
+        "tokens_in": 1672,
+        "tokens_out": 212
+      },
+      {
+        "step": 4,
+        "agent": "Researcher -> Writer",
+        "event_type": "handoff",
+        "tool": "handoff_to_writer",
+        "arguments": {
+          "tools_used": [
+            "search_documents"
+          ],
+          "brief_chars": 863
+        },
+        "result_preview": "## RESEARCH BRIEF 1. **Key Verified Facts**: - **Source Document**: `Employee Leave.pdf` (Northstar Services Employee Leave & Attendance Policy, Version 1.0, Effective January 1, 2026). - **Annual Leave**: Employees receive **18 working days** of paid annua...",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      {
+        "step": 5,
+        "agent": "Writer",
+        "event_type": "llm_response",
+        "tool": "compose_final_answer",
+        "arguments": {
+          "grounded_in_tools": [
+            "search_documents"
+          ]
+        },
+        "result_preview": "According to the Northstar Services Employee Leave & Attendance Policy (`Employee Leave.pdf`, Version 1.0, effective January 1, 2026), employees receive the following leave allowances and carry-forward limits: * **Annual Leave:** **18 working days** per cal...",
+        "status": "ok",
+        "duration_ms": 1772.0,
+        "tokens_in": 416,
+        "tokens_out": 143
+      }
+    ],
+    "total_steps": 4,
+    "total_input_tokens": 3125,
+    "total_output_tokens": 391,
+    "total_tokens": 3516,
+    "estimated_cost_usd": 0.000469,
+    "total_duration_ms": 13034.69,
+    "stopped_reason": null,
+    "timestamp": "2026-12-24T15:29:12"
+  },
+  {
+    "title": "Q4 — Two Tools Together (search_documents + calculator)",
+    "question": "Using our Employee Leave policy for the maximum carry-forward days and assuming an employee works 22 working days per month at a monthly salary of ₹55,000, what is the monetary value of those days?",
+    "mode": "two_agent",
+    "model": "gemini-3.5-flash-lite",
+    "answer": "Based on the **Employee Leave** policy (Version 1.0, effective January 1, 2026), here is the calculation for the monetary value of the maximum carry-forward days:\n\n* **Maximum Carry-Forward Days:** 5 unused days (Section 2, Page 1)\n* **Daily Salary:** ₹2,500 (calculated as ₹55,000 monthly salary ÷ 22 working days per month)\n* **Total Monetary Value:** **₹12,500** (5 days × ₹2,500 per day)",
+    "steps": [
+      {
+        "step": 1,
+        "agent": "Researcher",
+        "event_type": "llm_response",
+        "tool": "plan_tools(search_documents)",
+        "arguments": {
+          "tool_calls": [
+            "search_documents"
+          ]
+        },
+        "result_preview": "Requested tool(s): search_documents",
+        "status": "ok",
+        "duration_ms": 1520.1,
+        "tokens_in": 1055,
+        "tokens_out": 32
+      },
+      {
+        "step": 2,
+        "agent": "Researcher",
+        "event_type": "tool_call",
+        "tool": "search_documents",
+        "arguments": {
+          "query": "maximum carry forward days leave policy",
+          "top_k": 4,
+          "source_filter": "Employee Leave.pdf"
+        },
+        "result_preview": "{\"query\": \"maximum carry forward days leave policy\", \"source_filter\": \"Employee Leave.pdf\", \"total_chunks_indexed\": 10, \"passage_count\": 4, \"passages\": [{\"source\": \"Employee Leave.pdf\", \"page\": 1, \"chunk\": 0, \"similarity\": 0.518, \"text\": \"Employee Leave & A...",
+        "status": "ok",
+        "duration_ms": 16.12,
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      {
+        "step": 3,
+        "agent": "Researcher",
+        "event_type": "llm_response",
+        "tool": "plan_tools(calculator)",
+        "arguments": {
+          "tool_calls": [
+            "calculator"
+          ]
+        },
+        "result_preview": "Requested tool(s): calculator",
+        "status": "ok",
+        "duration_ms": 1092.93,
+        "tokens_in": 1684,
+        "tokens_out": 27
+      },
+      {
+        "step": 4,
+        "agent": "Researcher",
+        "event_type": "tool_call",
+        "tool": "calculator",
+        "arguments": {
+          "expression": "(55000 / 22) * 5"
+        },
+        "result_preview": "{\"expression\": \"(55000 / 22) * 5\", \"normalized_expression\": \"(55000 / 22) * 5\", \"result\": 12500, \"formatted\": \"12,500\"}",
+        "status": "ok",
+        "duration_ms": 0.75,
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      {
+        "step": 5,
+        "agent": "Researcher",
+        "event_type": "llm_response",
+        "tool": "research_brief",
+        "arguments": {},
+        "result_preview": "**RESEARCH BRIEF** 1. **Key Verified Facts**: - **Source Document**: *Employee Leave.pdf* (Northstar Services Employee Leave & Attendance Policy, Version 1.0, Effective January 1, 2026). - **Annual Leave Carry-Forward Policy** (Section 2, Page 1): \"A maximu...",
+        "status": "ok",
+        "duration_ms": 1660.68,
+        "tokens_in": 1776,
+        "tokens_out": 241
+      },
+      {
+        "step": 6,
+        "agent": "Researcher -> Writer",
+        "event_type": "handoff",
+        "tool": "handoff_to_writer",
+        "arguments": {
+          "tools_used": [
+            "search_documents",
+            "calculator"
+          ],
+          "brief_chars": 770
+        },
+        "result_preview": "**RESEARCH BRIEF** 1. **Key Verified Facts**: - **Source Document**: *Employee Leave.pdf* (Northstar Services Employee Leave & Attendance Policy, Version 1.0, Effective January 1, 2026). - **Annual Leave Carry-Forward Policy** (Section 2, Page 1): \"A maximu...",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      {
+        "step": 7,
+        "agent": "Writer",
+        "event_type": "llm_response",
+        "tool": "compose_final_answer",
+        "arguments": {
+          "grounded_in_tools": [
+            "search_documents",
+            "calculator"
+          ]
+        },
+        "result_preview": "Based on the **Employee Leave** policy (Version 1.0, effective January 1, 2026), here is the calculation for the monetary value of the maximum carry-forward days: * **Maximum Carry-Forward Days:** 5 unused days (Section 2, Page 1) * **Daily Salary:** ₹2,500...",
+        "status": "ok",
+        "duration_ms": 1097.15,
+        "tokens_in": 465,
+        "tokens_out": 126
+      }
+    ],
+    "total_steps": 6,
+    "total_input_tokens": 4980,
+    "total_output_tokens": 426,
+    "total_tokens": 5406,
+    "estimated_cost_usd": 0.000668,
+    "total_duration_ms": 5407.32,
+    "stopped_reason": null,
+    "timestamp": "2026-12-24T15:29:35"
+  },
+  {
+    "title": "Q5 — Follow-Up Memory Test (uses Q4 context + search_documents)",
+    "question": "And when do those carried-forward days expire according to that same policy?",
+    "mode": "two_agent",
+    "model": "gemini-3.5-flash-lite",
+    "answer": "According to the **Employee Leave** policy (Version 1.0, effective January 1, 2026, Page 1, Section 2: Annual Leave), carried-forward leave expires on **March 31 of the following year**.",
+    "steps": [
+      {
+        "step": 1,
+        "agent": "Researcher",
+        "event_type": "llm_response",
+        "tool": "plan_tools(search_documents)",
+        "arguments": {
+          "tool_calls": [
+            "search_documents"
+          ]
+        },
+        "result_preview": "Requested tool(s): search_documents",
+        "status": "ok",
+        "duration_ms": 1465.53,
+        "tokens_in": 1193,
+        "tokens_out": 36
+      },
+      {
+        "step": 2,
+        "agent": "Researcher",
+        "event_type": "tool_call",
+        "tool": "search_documents",
+        "arguments": {
+          "query": "carry-forward days expire expiration Employee Leave policy",
+          "top_k": 4,
+          "source_filter": "Employee Leave.pdf"
+        },
+        "result_preview": "{\"query\": \"carry-forward days expire expiration Employee Leave policy\", \"source_filter\": \"Employee Leave.pdf\", \"total_chunks_indexed\": 10, \"passage_count\": 4, \"passages\": [{\"source\": \"Employee Leave.pdf\", \"page\": 1, \"chunk\": 0, \"similarity\": 0.548, \"text\": ...",
+        "status": "ok",
+        "duration_ms": 20.16,
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      {
+        "step": 3,
+        "agent": "Researcher",
+        "event_type": "llm_response",
+        "tool": "research_brief",
+        "arguments": {},
+        "result_preview": "### RESEARCH BRIEF 1. **Key Verified Facts**: - **Source Document**: *Employee Leave.pdf* (Northstar Services, Version 1.0, effective January 1, 2026, Page 1, Section 2: Annual Leave). - **Expiration Rule**: Carried-forward leave expires on **March 31 of th...",
+        "status": "ok",
+        "duration_ms": 1416.19,
+        "tokens_in": 1824,
+        "tokens_out": 135
+      },
+      {
+        "step": 4,
+        "agent": "Researcher -> Writer",
+        "event_type": "handoff",
+        "tool": "handoff_to_writer",
+        "arguments": {
+          "tools_used": [
+            "search_documents"
+          ],
+          "brief_chars": 521
+        },
+        "result_preview": "### RESEARCH BRIEF 1. **Key Verified Facts**: - **Source Document**: *Employee Leave.pdf* (Northstar Services, Version 1.0, effective January 1, 2026, Page 1, Section 2: Annual Leave). - **Expiration Rule**: Carried-forward leave expires on **March 31 of th...",
+        "status": "ok",
+        "duration_ms": 0.0,
+        "tokens_in": 0,
+        "tokens_out": 0
+      },
+      {
+        "step": 5,
+        "agent": "Writer",
+        "event_type": "llm_response",
+        "tool": "compose_final_answer",
+        "arguments": {
+          "grounded_in_tools": [
+            "search_documents"
+          ]
+        },
+        "result_preview": "According to the **Employee Leave** policy (Version 1.0, effective January 1, 2026, Page 1, Section 2: Annual Leave), carried-forward leave expires on **March 31 of the following year**.",
+        "status": "ok",
+        "duration_ms": 957.76,
+        "tokens_in": 495,
+        "tokens_out": 53
+      }
+    ],
+    "total_steps": 4,
+    "total_input_tokens": 3512,
+    "total_output_tokens": 224,
+    "total_tokens": 3736,
+    "estimated_cost_usd": 0.000441,
+    "total_duration_ms": 3875.89,
+    "stopped_reason": null,
+    "timestamp": "2026-12-24T15:29:50"
+  }
+]
