@@ -1,0 +1,76 @@
+{
+  "get_weather": {
+    "type": "object",
+    "properties": {
+      "city": {
+        "type": "string",
+        "description": "Name of the city"
+      },
+      "unit": {
+        "type": "string",
+        "enum": [
+          "celsius",
+          "fahrenheit"
+        ],
+        "description": "Temperature unit; defaults to celsius"
+      }
+    },
+    "required": [
+      "city"
+    ],
+    "additionalProperties": false
+  },
+  "search_orders": {
+    "type": "object",
+    "properties": {
+      "customer_id": {
+        "type": "string",
+        "description": "Customer identifier"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "shipped",
+          "delivered",
+          "cancelled"
+        ],
+        "description": "Optional order status filter"
+      },
+      "limit": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 50,
+        "description": "Optional maximum number of orders"
+      }
+    },
+    "required": [
+      "customer_id"
+    ],
+    "additionalProperties": false
+  },
+  "send_email": {
+    "type": "object",
+    "properties": {
+      "to": {
+        "type": "string",
+        "format": "email",
+        "description": "Recipient email address"
+      },
+      "subject": {
+        "type": "string",
+        "description": "Email subject"
+      },
+      "body": {
+        "type": "string",
+        "description": "Email body"
+      }
+    },
+    "required": [
+      "to",
+      "subject",
+      "body"
+    ],
+    "additionalProperties": false
+  }
+}
